@@ -5,9 +5,43 @@ All notable changes to Banksia Drive are recorded here. The format follows [Keep
 ## [Unreleased]
 
 ### To do
-- Enable GitHub Pages (Settings > Pages > Deploy from a branch > `main` / root) so the live site is reachable at https://yashcccstrat.github.io/Banksia/. See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 - Test the on-screen touch controls on a real phone or tablet (they were not tested on a physical touch device).
 - Optional: vendor Three.js into the repo so the page works without the CDN.
+
+## [1.1.0] - 2026-12-01
+
+Charts instead of paragraphs, and a vehicle to choose. The page now has four ways to travel and the cards show what each group said in the survey.
+
+### Added
+- **Vehicle choice**: car, bus, bike and walk, switched with buttons or keys `1` to `4`. Each has its own model, speed, steering, camera distance and collision size.
+- **Survey voice panel** ("How do you travel?"): stacked bar of that group's priorities, typical trip-time bar, and a hint for the vehicle. Group sizes: car drivers 280, public transport users 73, cyclists 36, walkers 67. Cyclists are flagged as a small group.
+- **Game mechanics** (illustrative, not forecasts):
+  - Car: the queue on the Greendale road caps speed at 5 and a "stuck" timer counts the delay.
+  - Bus: three yellow stop rings on the Outer Banksia road; stop inside one for about a second to board passengers (4, 6 and 5). A scheduled bus also runs the route.
+  - Bike: green bike lanes on the North Banksia road give a speed bonus; riding in traffic drains a comfort meter. Close calls are counted.
+  - Walk: zebra crossings keep comfort up; crossing the road near traffic drains it. Crossings used are counted.
+- **Commute challenge**: starts at the Outer Banksia road end and times you to the roundabout, per vehicle. Times appear in the panel and in the summary card. Labelled "game speeds, not real travel times".
+- **Infographic cards**: tiles for headline numbers, donut chart of priorities, waffle charts ("of 100 people"), gauge for the Outer Banksia rating, rating-distribution bar, dot plot of ratings by area, per-mode bar charts with a YOU marker, evidence-strength meters, warning callouts and pill-style area chips.
+- A "YOU" strip on each priority card shows the percentage for the vehicle you chose.
+- Extended `window.__banksia` test handle (`setMode`, `startCommute`, `STOPS`, `S`, `resetRun`, `mode`).
+
+### Changed
+- Card text cut to a short priority line plus charts; limitations are shown as callouts and meters.
+- Area label now uses pills (people, % drive, rating, % long trips, top pick).
+- Left panel now holds the priority list and the vehicle panel and scrolls on short screens.
+
+### Testing performed
+- Headless Chrome: no page errors across all four vehicles and all five cards.
+- Speeds after 1.8 s of throttle: car 15.3, bus 6.95, bike 8.48, walk 2.82.
+- Bus stops: all 3 registered and 15 passengers boarded.
+- Comfort: bike on the road fell to 65 in 4 s; in the bike lane it stayed at 100.
+- Commute challenge completed for car, walk, bike and bus from shortened test starts; times shown in the summary card.
+
+### Known limitations
+- The survey cannot predict mode switching. The vehicle choice shows what each group said; it does not simulate behaviour change.
+- Game speeds, queues and comfort values are invented for play.
+- Software rendering in the test browser ran at about 10 frames per second, so frame-rate on real devices is untested.
+- Touch controls still untested on a physical device.
 
 ## [1.0.0] - 2026-12-01
 
@@ -76,5 +110,6 @@ First release: a single-page, drivable 3D map of the fictional City of Banksia t
 - Outer Banksia's 73% car-driver share is indicative only: the overall area-by-mode test gives p of about 0.11. The card now says so.
 - Priority by travel mode is the one strong pattern (p below 0.001). An early pass of the analysis did not test it; it was added when the analysis was repeated using the "look at it another way" step.
 
-[Unreleased]: https://github.com/YashCCCStrat/Banksia/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/YashCCCStrat/Banksia/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/YashCCCStrat/Banksia/releases/tag/v1.1.0
 [1.0.0]: https://github.com/YashCCCStrat/Banksia/releases/tag/v1.0.0

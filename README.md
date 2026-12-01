@@ -29,3 +29,7 @@ Each priority is shown in four parts: Priority, Evidence, Who or where, and Limi
 ## Running locally
 
 It is a single static page. Open `index.html` in a browser. It loads Three.js (r128) from cdnjs, so it needs an internet connection.
+
+
+## What is new in 1.1.0
+Choose to travel by car, bus, bike or on foot (keys 1 to 4), see what people who travel that way said in the survey, and race the commute challenge. Cards now use charts instead of paragraphs. The game parts are illustrative; see [CHANGELOG.md](CHANGELOG.md).

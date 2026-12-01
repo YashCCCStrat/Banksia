@@ -261,3 +261,28 @@ Manual checklist before a release:
 | Significant | Unlikely to be due to chance alone (here p below 0.05) |
 | p-value | The probability of seeing a difference at least this large if there were no real difference |
 | Wilson interval | A confidence interval for a percentage that behaves well for small samples |
+
+
+## Version 1.1.0 additions
+
+### Vehicles
+| Vehicle | Key | Top speed (boost) | Notes |
+|---|---|---|---|
+| Car | 1 | 23 (34) | Slowed to 5 in the Greendale queue; stuck timer |
+| Bus | 2 | 15 | Wide, stops inside yellow rings on the Outer Banksia road to board passengers |
+| Bike | 3 | 9 (12.5) | +20% in green bike lanes on the North Banksia road; comfort meter |
+| Walk | 4 | 4.2 (6.8) | Zebra crossings protect comfort; crossing near traffic drains it |
+
+Speeds are game units per second, not real speeds.
+
+### Comfort meter (bike, walk)
+Comfort falls while on a road outside a bike lane or zebra crossing, faster when traffic is within 16 units, and recovers off-road, in a lane or on a crossing. Dropping below 35 counts as a close call; it re-arms above 60.
+
+### Commute challenge
+Button in the vehicle panel. Starts at the Outer Banksia road end and finishes within 15 units of the roundabout centre. The best time per vehicle is kept and shown in the summary card. Switching vehicle mid-run cancels it.
+
+### Infographic components
+Tiles, donut, waffle, gauge, rating distribution, dot plot, horizontal bars with a YOU marker, evidence meters (strong, moderate, weak, unknown), warning callouts, chips. All are inline SVG or CSS, no extra libraries.
+
+### Group data used by the vehicle panel
+Priority counts in order public transport, road capacity, safer crossings, cycling, walking: car drivers 69/110/40/31/30 (n=280); public transport users 46/1/13/5/8 (n=73); cyclists 5/5/11/9/6 (n=36); walkers 16/6/20/12/13 (n=67). Non-drivers combined: 74/17/58/39/32 (n=220). Trip-time distributions are percentages per group.
