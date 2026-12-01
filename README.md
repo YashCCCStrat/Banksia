@@ -19,6 +19,13 @@ Each priority is shown in four parts: Priority, Evidence, Who or where, and Limi
 - The numbers on the cards come from the survey data. The scenery (queues, bus stop, crossings) is illustrative and is not measured.
 - Area-level figures rest on 85 to 113 respondents each, so they carry about ±10 points of margin. The strong pattern is that priorities differ by travel mode.
 
+## Documentation
+
+- [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md): what it does, controls, the three priorities, world layout, code map, driving model, how to change things, testing and limitations
+- [docs/DATA-AND-METHOD.md](docs/DATA-AND-METHOD.md): where every number comes from, the tests used and the data quality findings
+- [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md): publishing with GitHub Pages, updating and troubleshooting
+- [CHANGELOG.md](CHANGELOG.md): version history
+
 ## Running locally
 
 It is a single static page. Open `index.html` in a browser. It loads Three.js (r128) from cdnjs, so it needs an internet connection.
